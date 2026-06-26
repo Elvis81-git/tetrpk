@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Block Blast! — 多人連線方塊消除遊戲</title>
+  <meta name="description" content="多人連線回合制方塊消除遊戲，支援手機與電腦，即時對戰！" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟪</text></svg>" />
+</head>
+<body>
+  <div class="lobby-bg"></div>
+  <div id="toast-container"></div>
+
+  <!-- ════════ MAIN PAGE ════════ -->
+  <div id="page-home" class="relative z-10 min-h-dvh flex flex-col items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm p-8 flex flex-col items-center gap-7 slide-in">
+
+      <!-- Logo -->
+      <div class="text-center">
+        <div class="logo-text">Block Blast!</div>
+        <p class="text-sm mt-2" style="color:var(--text-muted)">多人連線回合制方塊消除</p>
+      </div>
+
+      <!-- Name (optional, auto-generated) -->
+      <div class="w-full flex flex-col gap-2">
+        <label class="text-xs font-semibold tracking-wide uppercase" style="color:var(--text-muted)">你的暱稱（可不填）</label>
+        <input id="player-name-input" class="game-input text-center font-bold"
+               type="text" placeholder="留空將自動取名" maxlength="12" autocomplete="off" />
+      </div>
+
+      <!-- Join Button -->
+      <button id="btn-join" class="btn btn-primary w-full py-4 text-lg">
+        🎮 加入遊戲
+      </button>
+
+      <p class="text-xs text-center" style="color:var(--text-muted)">
+        所有玩家自動配對到同一個房間<br/>等待 2 人以上即可開始
+      </p>
+    </div>
+  </div>
+
+  <!-- ════════ WAITING ROOM ════════ -->
+  <div id="page-waiting" class="relative z-10 min-h-dvh flex flex-col items-center justify-center p-4 hidden">
+    <div class="glass-card w-full max-w-sm p-7 flex flex-col gap-5 slide-in">
+
+      <!-- Title + player count -->
+      <div class="text-center">
+        <div class="logo-text text-2xl mb-1">等候室</div>
+        <div id="waiting-subtitle" class="text-sm" style="color:var(--text-muted)">等待玩家中…</div>
+      </div>
+
+      <!-- Grid size hint -->
+      <div id="grid-hint" class="text-center text-xs py-2 rounded-lg"
+           style="background:rgba(124,58,237,0.12); color:var(--accent2); border:1px solid rgba(124,58,237,0.2)">
+        目前 0 人 → 網格 8×8
+      </div>
+
+      <!-- Player List -->
+      <div class="flex flex-col gap-2">
+        <p class="text-xs font-semibold tracking-wide uppercase" style="color:var(--text-muted)">玩家列表</p>
+        <div id="player-list" class="flex flex-col gap-2 min-h-[100px]"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-2">
+        <!-- Ready (non-host) -->
+        <button id="btn-ready" class="btn btn-ready py-3 text-base hidden">
+          ⬜ 準備
+        </button>
+        <!-- Start (host) -->
+        <button id="btn-start" class="btn btn-success py-3 text-base hidden" disabled>
+          🚀 開始遊戲
+        </button>
+      </div>
+
+      <button id="btn-leave" class="text-xs text-center hover:underline"
+              style="color:var(--text-muted);background:none;border:none;cursor:pointer;">
+        ← 離開
+      </button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/lobby.js"></script>
+</body>
+</html>

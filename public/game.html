@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Block Blast! — 遊戲中</title>
+  <meta name="description" content="多人連線回合制方塊消除遊戲" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟪</text></svg>" />
+</head>
+<body style="overflow:hidden; touch-action: none;">
+
+<!-- ── Toast Notifications ── -->
+<div id="toast-container"></div>
+
+<!-- ── Drag Ghost ─────────── -->
+<div id="drag-ghost"></div>
+
+<!-- ════════════════════════════════════════════
+     GAME ROOT — Full viewport column layout
+     ════════════════════════════════════════════ -->
+<div id="game-root">
+
+  <!-- ═══ TOP BAR ═══ -->
+  <div id="top-bar">
+    <!-- Opponents row -->
+    <div id="opponents-row" class="flex gap-2 flex-wrap mb-2">
+      <!-- populated by JS -->
+    </div>
+
+    <!-- Turn info + timer -->
+    <div class="flex items-center gap-3">
+      <div id="turn-label" class="text-xs font-semibold flex-shrink-0" style="color:var(--accent2)">
+        等待開始…
+      </div>
+      <div class="flex-1">
+        <div id="timer-bar-track">
+          <div id="timer-bar-fill" style="width:100%"></div>
+        </div>
+      </div>
+      <div id="timer-count" class="text-sm font-bold flex-shrink-0 w-6 text-right" style="color:var(--text)">
+        —
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ GRID ═══ -->
+  <div id="grid-wrapper">
+    <div id="game-grid-container">
+      <div id="game-grid">
+        <!-- cells populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ BOTTOM BAR ═══ -->
+  <div id="bottom-bar">
+    <!-- My score -->
+    <div class="flex items-center justify-between mb-2 px-1">
+      <div class="flex items-center gap-2">
+        <div id="my-avatar" class="opponent-avatar text-sm" style="width:32px;height:32px;background:#7c3aed">?</div>
+        <span id="my-name" class="font-bold text-sm">你</span>
+        <span id="my-eliminated-tag" class="hidden text-xs px-2 py-0.5 rounded-full font-bold"
+              style="background:rgba(239,68,68,0.2);color:#f87171;border:1px solid rgba(239,68,68,0.35)">已淘汰</span>
+      </div>
+      <div class="text-right">
+        <span class="text-xs mr-1" style="color:var(--text-muted)">消除</span>
+        <span id="my-score" class="text-xl font-black" style="color:var(--accent2)">0</span>
+        <span class="text-xs ml-1" style="color:var(--text-muted)">行</span>
+      </div>
+    </div>
+
+    <!-- Piece tray -->
+    <div id="piece-tray">
+      <div class="piece-slot" id="piece-slot-0" data-index="0"></div>
+      <div class="piece-slot" id="piece-slot-1" data-index="1"></div>
+      <div class="piece-slot" id="piece-slot-2" data-index="2"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ MODAL: Game Over ════════════ -->
+<div id="modal-gameover" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div id="gameover-emoji" class="text-5xl mb-3">🏆</div>
+    <h2 id="gameover-title" class="text-2xl font-black mb-2">遊戲結束</h2>
+    <p id="gameover-desc" class="mb-6 text-sm" style="color:var(--text-muted)"></p>
+    <!-- Scoreboard -->
+    <div id="gameover-scores" class="mb-6 text-left flex flex-col gap-2 text-sm"></div>
+    <button id="btn-back-lobby" class="btn btn-primary w-full py-3 text-base">
+      回到大廳
+    </button>
+  </div>
+</div>
+
+<!-- ════════════ MODAL: Eliminated ════════════ -->
+<div id="modal-eliminated" class="modal-overlay hidden" style="z-index:90">
+  <div class="modal-box">
+    <div class="text-4xl mb-3">💀</div>
+    <h2 class="text-xl font-black mb-2">你被淘汰了</h2>
+    <p id="eliminated-reason" class="text-sm" style="color:var(--text-muted)">可繼續觀戰剩餘玩家</p>
+    <button id="btn-close-eliminated" class="btn btn-primary mt-5 px-8 py-2">繼續觀戰</button>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/game.js"></script>
+</body>
+</html>
